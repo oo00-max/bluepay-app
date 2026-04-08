@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Airtime - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset the body so it's not all blue */
+        body {
+            background-color: #ffffff !important; /* Forces background to be white */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+    
+        .airtime-header {
+            background-color: #2b6df1; /* Keeps only the top bar blue */
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+    
+        .airtime-container {
+            padding: 20px;
+            max-width: 450px; /* Keeps it mobile-sized */
+            margin: 0 auto;
+            background-color: white;
+        }
+    
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #555; /* Makes labels dark grey so they are visible */
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+    
+        /* Make the inputs stand out against the white background */
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da; /* Subtle grey border */
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: #fdfdfd;
+            color: #333;
+            margin-bottom: 5px;
+        }
+    
+        /* Highlight the border when you click into a box */
+        select:focus, input:focus {
+            border-color: #2b6df1;
+            outline: none;
+            box-shadow: 0 0 5px rgba(43, 109, 241, 0.2);
+        }
+    
+        .balance-text {
+            font-weight: 800;
+            font-size: 1.1rem;
+            margin: 25px 0;
+            color: #000;
+        }
+    
+        .btn-purchase {
+            width: 100%;
+            background-color: #2b6df1;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="airtime-header">
+        <a href="dashboard.html" class="back-btn">←</a>
+        <span>Buy Airtime</span>
+    </header>
+
+    <main class="airtime-container">
+        <form id="airtimeForm">
+            <div class="input-group">
+                <label>Select Network</label>
+                <select required>
+                    <option value="">Select Network</option>
+                    <option value="mtn">MTN</option>
+                    <option value="airtel">Airtel</option>
+                    <option value="glo">Glo</option>
+                    <option value="9mobile">9mobile</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter 11-digit phone number" maxlength="11" required>
+            </div>
+
+            <div class="input-group">
+                <label>Amount</label>
+                <input type="number" placeholder="Enter amount" required>
+            </div>
+
+            <div class="input-group">
+                <label>BPC CODE</label>
+                <input type="text" id="bpc-input" placeholder="Enter BPC code" required>
+            </div>
+
+            <p class="balance-text">Available Balance: ₦200,000</p>
+
+            <button type="submit" class="btn-purchase">Purchase Airtime</button>
+        </form>
+    </main>
+
+    <script>
+        document.getElementById('airtimeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Since this is for your course, we'll simulate processing
+            window.location.href = 'processing.html';
+        });
+    </script>
+
+</body>
+</html>

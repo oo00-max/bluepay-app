@@ -1,0 +1,96 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: #f5f7fb; color: #333; padding-bottom: 80px; }
+
+/* Header */
+.top-nav {
+    background-color: #0000FF;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.brand { font-weight: bold; font-size: 1.2rem; }
+
+/* Dashboard Content */
+.dashboard-container { padding: 20px; }
+
+.user-greeting { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; position: relative;}
+.avatar { font-size: 2rem; background: #FFD700; border-radius: 50%; padding: 5px; }
+.verified-badge { 
+    background: #2b6df1; color: white; font-size: 0.7rem; 
+    padding: 4px 8px; border-radius: 20px; position: absolute; left: 40px; top: 30px;
+}
+
+/* Balance Card */
+.balance-card {
+    background: linear-gradient(135deg, #0000FF, #0055FF);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+}
+.balance-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
+.amount { font-size: 1.8rem; font-weight: bold; }
+.withdraw-btn { background: white; color: #0000FF; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+
+.target-bar-container { margin-top: 15px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 10px; }
+.target-text { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 5px; }
+.progress-bg { height: 6px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: white; }
+
+/* Grids */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; text-align: center; margin-top: 15px; }
+.item span { font-size: 0.75rem; display: block; margin-top: 8px; font-weight: 600; }
+.icon { height: 50px; width: 50px; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 1.2rem; }
+.icon-sq { background: white; height: 50px; border-radius: 10px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+/* Colors for icons */
+.pink { background: #ffe0eb; } .blue { background: #e0f0ff; } .peach { background: #fff0e0; } .orange { background: #fff5e0; }
+
+/* More Services Section */
+.more-services { background: white; padding: 20px; border-radius: 15px; margin-top: 20px; }
+
+/* Bottom Nav */
+.bottom-nav {
+    position: fixed; bottom: 0; width: 100%; background: white;
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 10px 0; border-top: 1px solid #eee;
+}
+.nav-item { font-size: 0.7rem; display: flex; flex-direction: column; align-items: center; color: #888; }
+.nav-item.active { color: #0000FF; font-weight: bold; }
+.center-btn { position: relative; top: -20px; }
+.center-btn .plus { 
+    background: #0000FF; width: 60px; height: 60px; border-radius: 50%; 
+    display: flex; align-items: center; justify-content: center; 
+    border: 5px solid white; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* This is what makes it float and stay on top */
+#withdrawal-popup {
+    position: fixed;            /* Keep it floating regardless of scroll */
+    top: 20px;                 /* Distance from top */
+    left: 50%;                 /* Move to center */
+    transform: translateX(-50%); /* Align exactly in the middle */
+    z-index: 9999;             /* Ensure it stays ABOVE the blue header */
+    
+    background: rgba(30, 34, 45, 0.95); /* Dark theme matching your screenshot */
+    color: white;
+    width: 320px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: all 0.5s ease-in-out; /* Smooth slide effect */
+}
+
+/* This is what hides it */
+.popup-hidden {
+    opacity: 0;
+    top: -100px !important;    /* Moves it off-screen when hidden */
+    pointer-events: none;      /* Prevents clicking it when hidden */
+}

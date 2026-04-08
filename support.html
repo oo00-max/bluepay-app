@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fdfdfd; margin: 0; font-family: 'Inter', sans-serif; color: #333; }
+        
+        .support-header {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .back-btn {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            position: absolute;
+            left: 15px;
+        }
+
+        .support-container {
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        h2 { font-size: 1.2rem; margin-bottom: 25px; font-weight: 700; }
+
+        /* General Support Box Styling */
+        .support-box {
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .support-info { display: flex; align-items: center; gap: 15px; }
+        
+        .icon-circle {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .text-content h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+        .text-content p { margin: 2px 0 0; font-size: 0.8rem; color: #666; }
+
+        .support-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        /* Specific Colors from Screenshot */
+        .email-bg { background-color: #f0f4ff; border: 1px solid #d0deff; }
+        .email-icon { background-color: #2b6df1; }
+        .email-btn { background-color: #2b6df1; }
+
+        .whatsapp-bg { background-color: #f1fbf4; border: 1px solid #d4f2dc; }
+        .whatsapp-icon { background-color: #28a745; }
+        .whatsapp-btn { background-color: #28a745; }
+
+        .chat-bg { background-color: #f9f4ff; border: 1px solid #efdefc; }
+        .chat-icon { background-color: #8e44ad; }
+        .chat-btn { background-color: #8e44ad; }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        .footer-email {
+            display: block;
+            margin-top: 5px;
+            color: #2b6df1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="support-header">
+        <a href="dashboard.html" class="back-btn">←</a>
+        <span>Support</span>
+    </header>
+
+    <main class="support-container">
+        <h2>How can we help you?</h2>
+
+        <div class="support-box email-bg">
+            <div class="support-info">
+                <div class="icon-circle email-icon">✉</div>
+                <div class="text-content">
+                    <h4>Email Support</h4>
+                    <p>Get comprehensive help via email</p>
+                </div>
+            </div>
+            <a href="mailto:bluepaycompanyltd2@gmail.com" class="support-btn email-btn">Send Email</a>
+        </div>
+
+        <div class="support-box whatsapp-bg">
+            <div class="support-info">
+                <div class="icon-circle whatsapp-icon">📞</div>
+                <div class="text-content">
+                    <h4>WhatsApp Support</h4>
+                    <p>Quick chat on WhatsApp</p>
+                </div>
+            </div>
+            <a href="#" class="support-btn whatsapp-btn">Chat on WhatsApp</a>
+        </div>
+
+        <div class="support-box chat-bg">
+            <div class="support-info">
+                <div class="icon-circle chat-icon">⚙</div>
+                <div class="text-content">
+                    <h4>Live Chat Support</h4>
+                    <p>Instant chat with support agents</p>
+                </div>
+            </div>
+            <a href="#" class="support-btn chat-btn">Start Live Chat</a>
+        </div>
+
+        <div class="footer-info">
+            Available 24/7 for your support needs
+            <a href="mailto:bluepaycompanyltd2@gmail.com" class="footer-email">bluepaycompanyltd2@gmail.com</a>
+        </div>
+    </main>
+
+</body>
+</html>

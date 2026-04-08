@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="register-body">
+
+    <header class="register-nav">
+        <a href="index.html" class="back-arrow">←</a>
+        <a href="#" class="help-link">Forgot Password?</a>
+    </header>
+
+    <div class="form-container">
+        <h2 class="form-logo">BLUEPAY</h2>
+        <h3>Welcome Back!</h3>
+        <p class="form-subtext">Log in to manage your airtime, data, and bill payments instantly.</p>
+
+        <form id="loginForm">
+            <input type="email" name="email" placeholder="Email Address" class="input-white" autocomplete="username" required>
+            <input type="password" name="password" placeholder="Password" class="input-white" autocomplete="current-password" required>
+
+            <button type="submit" class="btn-submit">Sign In</button>
+        </form>
+
+        <p class="footer-text">Don't have an account? <a href="register.html">Sign up</a></p>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+
+</body>
+</html>

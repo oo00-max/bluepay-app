@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="register-body">
+
+    <header class="register-nav">
+        <a href="index.html" class="back-arrow">←</a>
+        <a href="#" class="help-link">You Need Help?</a>
+    </header>
+
+    <div class="form-container">
+        <h2 class="form-logo">BLUEPAY</h2>
+        <h3>Welcome!</h3>
+        <p class="form-subtext">Get your account ready and instantly start buying...</p>
+
+        <form id="registerForm">
+            <input type="text" placeholder="Your Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input 
+    type="password" 
+    name="password"
+    id="password"
+    placeholder="Password" 
+    autocomplete="new-password" 
+    required 
+    minlength="8"
+>
+            <input type="tel" placeholder="+234 Phone Number" required>
+            <input type="text" placeholder="REFERRAL CODE (OPTIONAL)">
+
+            <p class="terms">Any further actions indicates that you agree...</p>
+
+            <button type="submit" class="btn-submit">Create account</button>
+        </form>
+
+        <p class="footer-text">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+
+    <script>
+        const signupForm = document.getElementById('registerForm');
+    
+        signupForm.addEventListener('submit', function (e) {
+            e.preventDefault(); 
+    
+            // Get the name and email from the inputs
+            const nameInput = document.querySelector('input[placeholder="Your Full Name"]');
+            const emailInput = document.querySelector('input[type="email"]');
+            
+            if (nameInput && nameInput.value) {
+                localStorage.setItem('userName', nameInput.value);
+            }
+            
+            if (emailInput && emailInput.value) {
+                // SAVE THE EMAIL HERE
+                localStorage.setItem('userEmail', emailInput.value);
+            }
+    
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

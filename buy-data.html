@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Data Bundle - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #ffffff; margin: 0; font-family: 'Inter', sans-serif; color: #333; }
+        .data-header {
+            background-color: #2b6df1;
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+        }
+        .back-btn { text-decoration: none; color: white; margin-right: 15px; font-size: 1.2rem; }
+        .data-container { padding: 20px; max-width: 500px; margin: 0 auto; }
+        .input-group { margin-bottom: 18px; }
+        .input-group label { display: block; font-size: 0.85rem; color: #666; margin-bottom: 5px; }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #2b6df1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .balance-text { font-weight: 700; font-size: 1.1rem; margin: 20px 0; color: #000; }
+        
+        .btn-purchase {
+            width: 100%;
+            background-color: #2b6df1;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .btn-purchase:disabled { opacity: 0.5; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+    <header class="data-header">
+        <a href="dashboard.html" class="back-btn">←</a>
+        <span>Buy Data Bundle</span>
+    </header>
+
+    <main class="data-container">
+        <form id="dataForm">
+            <div class="input-group">
+                <label>Select Network</label>
+                <select required>
+                    <option value="">Select Network</option>
+                    <option value="mtn">MTN</option>
+                    <option value="airtel">Airtel</option>
+                    <option value="glo">Glo</option>
+                    <option value="9mobile">9mobile</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="Enter 11-digit phone number" maxlength="11" required>
+            </div>
+
+            <div class="input-group">
+                <label>Data Bundle</label>
+                <select required id="data-bundle">
+                    <option value="">Select Data Bundle</option>
+                    <option value="500">1GB (30 Days) - ₦500</option>
+                    <option value="1000">2GB (30 Days) - ₦1,000</option>
+                    <option value="2000">5GB (30 Days) - ₦2,000</option>
+                    <option value="3500">10GB (30 Days) - ₦3,500</option>
+                    <option value="5000">20GB (30 Days) - ₦5,000</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>BPC CODE</label>
+                <input type="text" id="bpc-code" placeholder="Enter BPC code" required>
+            </div>
+
+            <p class="balance-text">Available Balance: ₦200,000</p>
+
+            <button type="submit" class="btn-purchase" id="submit-btn">Purchase Data</button>
+        </form>
+    </main>
+
+    <script>
+        const bpcInput = document.getElementById('bpc-code');
+        const submitBtn = document.getElementById('submit-btn');
+
+        // Logic to make BPC code mandatory
+        document.getElementById('dataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (bpcInput.value.trim() === "") {
+                alert("Please enter a valid BPC CODE to complete your purchase.");
+                return;
+            }
+            window.location.href = 'processing.html';
+        });
+    </script>
+
+</body>
+</html>

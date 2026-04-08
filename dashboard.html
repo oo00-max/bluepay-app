@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BluePay</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="withdrawal-popup" class="popup-hidden">
+        <div style="background: #28a745; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; margin-right: 12px;">
+            <span style="font-size: 14px;">✔</span>
+        </div>
+        <div style="flex-grow: 1;">
+            <h4 style="margin: 0; font-size: 0.9rem; font-weight: 700;">Withdrawal Successful</h4>
+            <p id="popup-detail" style="margin: 2px 0 0; font-size: 0.8rem; color: #bbb;">Okon withdrew ₦50k</p>
+        </div>
+        <span id="popup-time" style="font-size: 0.7rem; color: #888; align-self: flex-start; margin-top: 2px;">07:23</span>
+    </div>
+
+    <header class="top-nav">
+        <div class="menu-icon">☰</div>
+        <div class="brand">BLUEPAY</div>
+        <div class="notif-icon">🔔</div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="user-greeting">
+            <div class="avatar">👤</div>
+            <h2>Hi, User</h2>
+            <div class="verified-badge">✓ Verified by CBN</div>
+        </div>
+        <div class="balance-card" style="background-color: #002bff; border-radius: 15px; padding: 20px; color: white; margin: 20px; position: relative;">
+    
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <div>
+                    <p style="margin: 0; font-size: 0.85rem; opacity: 0.8;">Available Balance</p>
+                    <h2 style="margin: 5px 0; font-size: 2rem; font-weight: 700;">₦200,000</h2>
+                </div>
+                <a href="withdraw.html" style="background: white; color: #002bff; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Withdraw</a>
+            </div>
+        
+            <div style="margin-top: 15px;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 8px; opacity: 0.9;">
+                    <span>Daily spend target</span>
+                    <span>₦200,000</span>
+                </div>
+                <div style="width: 100%; background: rgba(255,255,255,0.2); height: 6px; border-radius: 10px; overflow: hidden;">
+                    <div style="width: 45%; background: white; height: 100%; border-radius: 10px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <section class="services">
+            <div class="grid">
+                <a href="buy-bpc.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                        <div class="icon pink">🛍️</div>
+                        <span>Buy BPC</span>
+                    </div>
+                </a>
+
+                <div class="item"><div class="icon blue">📺</div><span>Watch</span></div>
+                <a href="buy-airtime.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                        <div class="icon orange">📞</div>
+                        <span>Airtime</span>
+                    </div>
+                </a>
+
+               <a href="buy-data.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                         <div class="icon blue">📶</div>
+                         <span>Data</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="more-services">
+            <h3>More Services</h3>
+            <div class="grid">
+
+                <a href="support.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                        <div class="icon purple">📡</div>
+                        <span>Support</span>
+                    </div>
+                </a>
+
+                <a href="platform.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                        <div class="icon green">🌐</div>
+                        <span>Group</span>
+                    </div>
+                </a>
+
+                <div class="item"><div class="icon-sq">💵</div><span>Earn More</span></div>
+                
+                <a href="profile.html" style="text-decoration: none; color: inherit;">
+                    <div class="item">
+                        <div class="icon orange">👤</div>
+                        <span>Profile</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active">💰<span>Wallet</span></div>
+        <div class="nav-item">
+            <a href="platform.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                <div class="nav-icon">👥</div>
+                <span style="font-size: 10px;">Social</span>
+            </a>
+        </div>
+
+        <div class="nav-item">
+            <a href="pay-details.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                <div class="nav-icon-large" style="background-color: #2b6df1; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-top: -20px; box-shadow: 0 4px 10px rgba(43, 109, 241, 0.4);">
+                    🛍️
+                </div>
+                <span style="font-size: 10px; font-weight: 600; color: #2b6df1; margin-top: 5px;">Buy BPC</span>
+            </a>
+        </div>
+
+        <div class="nav-item">
+            <a href="buy-data.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                <div class="nav-icon">📶</div>
+                <span style="font-size: 10px;">Data</span>
+            </a>
+        </div>
+        
+        <div class="nav-item">
+            <a href="profile.html" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center;">
+                <div class="nav-icon">👤</div>
+                <span style="font-size: 10px;">Profile</span>
+            </a>
+        </div>
+    </nav>
+
+    <script>
+        // Try to get the name we saved in the Register page
+        const savedName = localStorage.getItem('userName');
+    
+        if (savedName) {
+            // Find the <h2> tag inside the user-greeting div
+            const nameDisplay = document.querySelector('.user-greeting h2');
+            
+            if (nameDisplay) {
+                // Change "Hi, User" to "Hi, [Name]"
+                nameDisplay.innerText = `Hi, ${savedName}`;
+            }
+        }
+
+        const names = ["Favour", "Chidi", "Amaka", "Tunde", "Blessing", "Musa", "Okon", "Adeola", "Adekunle", "Adebayo", "Adewale", "Aderemi", "Adetola", "Adesola", "Adetayo", "Afolabi", "Akinwale", "Akinyemi", "Akintola", "Ayomide", "Ayodele", "Ayotunde", "Bolaji", "Bamidele", "Damilola", "Dolapo", "Femi", "Folake", "Funmilayo", "Gbenga", "Ibironke", "Kehinde", "Kikelomo", "Modupe", "Morenike", "Oladipo", "Oladunni", "Olajide", "Olamide", "Olanrewaju", "Olatunde", "Olawale", "Adaeze", "Adanna", "Adaobi", "Amaka", "Amarachi", "Amuche", "Chiamaka", "Chibuzo", "Chidera", "Chidinma", "Chidubem", "Chiemeka", "Chigozie", "Chika", "Chikamso", "Chima", "Chinedu", "Chinenye", "Chisom", "Chukwuemeka", "Chukwudi", "Ebuka", "Ifeoma", "Ifunanya", "Ikenna", "Kelechi", "Nnamdi", "Nneka", "Nonso", "Nwachukwu", "Obinna", "Ogechi", "Onyeka", "Uche", "Uchenna", "Aisha", "Aliyu", "Aminu", "Bashir", "Bello", "Fatima", "Habiba", "Hafsat", "Ibrahim", "Ismail", "Kabiru", "Khadija", "Lawal", "Maryam", "Musa", "Mustapha", "Nafisa", "Nasir", "Sadiya", "Sani", "Aniefiok", "Ekanem", "Ekong", "Eno", "Itoro", "Tunde", "Tamuno", "Tonye", "Preye", "Ebiere"];
+const amounts = ["₦190k", "₦100k", "₦175k", "₦105k", "₦200k", "₦160k"];
+
+function showNotification() {
+    const popup = document.getElementById('withdrawal-popup');
+    const detailText = document.getElementById('popup-detail');
+    const timeText = document.getElementById('popup-time');
+
+    // Pick random data
+    const randomName = names[Math.floor(Math.random() * names.length)];
+    const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+    const now = new Date();
+    const timeString = now.getHours().toString().padStart(2, '0') + ":" + 
+                       now.getMinutes().toString().padStart(2, '0');
+
+    // Update Content
+    detailText.innerText = `${randomName} withdrew ${randomAmount}`;
+    timeText.innerText = timeString;
+
+    // Show Popup
+    popup.classList.remove('popup-hidden');
+
+    // Hide after 4 seconds
+    setTimeout(() => {
+        popup.classList.add('popup-hidden');
+    }, 4000);
+}
+
+// Run every 10 seconds
+setInterval(showNotification, 10000);
+
+// Also run once on page load
+window.onload = showNotification;
+    </script>
+
+</body>
+</html>

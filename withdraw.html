@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer To Bank - BluePay</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7fe; margin: 0; font-family: 'Inter', sans-serif; color: #333; }
+        
+        .header {
+            background-color: #2b6df1;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .container { padding: 20px; max-width: 600px; margin: 0 auto; }
+        
+        h2 { font-size: 1.3rem; margin-bottom: 20px; }
+
+        .input-group { margin-bottom: 15px; }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #2b6df1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            box-sizing: border-box;
+        }
+
+        .buy-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #2b6df1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .balance-text { font-weight: 700; font-size: 1.1rem; margin: 25px 0 15px; color: #000; }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #2b6df1;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        Transfer To Bank
+    </header>
+
+    <div class="container">
+        <h2>Bank Details</h2>
+        
+        <form id="withdrawForm">
+            <div class="input-group">
+                <label for="acc-name" style="display:block; font-size:0.8rem; margin-bottom:5px;">Account Name</label>
+                <input type="text" id="acc-name" placeholder="Enter full account name" required 
+                       style="color: #333; border: 1px solid #2b6df1;">
+            </div>
+    
+            <div class="input-group">
+                <label for="acc-num" style="display:block; font-size:0.8rem; margin-bottom:5px;">Account Number</label>
+                <input type="text" id="acc-num" placeholder="Enter 10-digit account number" pattern="\d{10}" maxlength="10" required 
+                       style="color: #333; border: 1px solid #2b6df1;">
+            </div>
+    
+            <div class="input-group">
+                <select required>
+                    <option value="">Select Bank</option>
+                    <option value="access">Access Bank</option>
+                    <option value="citibank">Citibank Nigeria</option>
+                    <option value="ecobank">Ecobank Nigeria</option>
+                    <option value="fidelity">Fidelity Bank</option>
+                    <option value="firstbank">First Bank of Nigeria</option>
+                    <option value="fcmb">First City Monument Bank (FCMB)</option>
+                    <option value="globus">Globus Bank</option>
+                    <option value="gtb">Guaranty Trust Bank (GTBank)</option>
+                    <option value="heritage">Heritage Bank</option>
+                    <option value="keystone">Keystone Bank</option>
+                    <option value="optimus">Optimus Bank</option>
+                    <option value="parallex">Parallex Bank</option>
+                    <option value="polaris">Polaris Bank</option>
+                    <option value="premium">PremiumTrust Bank</option>
+                    <option value="providus">Providus Bank</option>
+                    <option value="stanbic">Stanbic IBTC Bank</option>
+                    <option value="standard">Standard Chartered Bank</option>
+                    <option value="sterling">Sterling Bank</option>
+                    <option value="suntrust">SunTrust Bank</option>
+                    <option value="titan">Titan Trust Bank</option>
+                    <option value="union">Union Bank of Nigeria</option>
+                    <option value="uba">United Bank for Africa (UBA)</option>
+                    <option value="unity">Unity Bank</option>
+                    <option value="wema">Wema Bank</option>
+                    <option value="zenith">Zenith Bank</option>
+                    
+                    <option value="kuda">Kuda Bank</option>
+                    <option value="opay">OPay</option>
+                    <option value="palmpay">PalmPay</option>
+                    <option value="moniepoint">Moniepoint Microfinance Bank</option>
+                    <option value="fairmoney">FairMoney Microfinance Bank</option>
+                    <option value="vfd">VFD Microfinance Bank (V-Bank)</option>
+                    <option value="rubies">Rubies Bank</option>
+                    <option value="carbon">Carbon</option>
+                    <option value="mint">Mint Digital Bank</option>
+                </select>
+            </div>
+    
+            <div class="input-group">
+                <label for="amount" style="display:block; font-size:0.8rem; margin-bottom:5px;">Amount</label>
+                <input type="number" id="amount" placeholder="₦ Enter amount to withdraw" required 
+                       style="color: #333; border: 1px solid #2b6df1;">
+            </div>
+    
+            <div class="input-group">
+                <label for="bpc-code" style="display:block; font-size:0.8rem; margin-bottom:5px;">BPC Code</label>
+                <input type="text" id="bpc-code" placeholder="Enter BPC CODE" required 
+                       style="color: #333; border: 1px solid #2b6df1;">
+            </div>
+    
+            <a href="pay-details.html" class="buy-link">Buy BPC code</a>
+            <p class="balance-text">Available Balance: ₦200,000</p>
+            <button type="submit" class="btn-submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('withdrawForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // All fields are automatically checked by the 'required' attribute
+            window.location.href = 'processing.html';
+        });
+    </script>
+
+</body>
+</html>
