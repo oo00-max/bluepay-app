@@ -32,11 +32,17 @@
             <div class="verified-badge">✓ Verified by CBN</div>
         </div>
         <div class="balance-card" style="background-color: #002bff; border-radius: 15px; padding: 20px; color: white; margin: 20px; position: relative;">
-    
+           
+            <div id="bpc-display-box" style="display:none; background: #e3f2fd; border: 2px dashed #002bff; padding: 15px; margin: 20px; border-radius: 10px; text-align: center;">
+            <p style="margin: 0; color: #555; font-size: 0.8rem;">Your New BPC Code:</p>
+            <h3 id="bpc-code-text" style="color: #002bff; margin: 10px 0; font-family: monospace; letter-spacing: 2px;"></h3>
+            <button onclick="copyBPC()" style="background: #002bff; color: white; border: none; padding: 5px 15px; border-radius: 50px; cursor: pointer;">Copy Code</button>
+        </div>
+
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <div>
                     <p style="margin: 0; font-size: 0.85rem; opacity: 0.8;">Available Balance</p>
-                    <h2 style="margin: 5px 0; font-size: 2rem; font-weight: 700;">₦200,000</h2>
+                    <h2 id="main-balance" style="margin: 5px 0; font-size: 2rem; font-weight: 700;">₦200,000</h2>
                 </div>
                 <a href="withdraw.html" style="background: white; color: #002bff; padding: 8px 20px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem;">Withdraw</a>
             </div>
@@ -140,55 +146,114 @@
                 <span style="font-size: 10px;">Profile</span>
             </a>
         </div>
+
+
     </nav>
 
     <script>
-        // Try to get the name we saved in the Register page
+        // 1. Get User Name
         const savedName = localStorage.getItem('userName');
-    
         if (savedName) {
-            // Find the <h2> tag inside the user-greeting div
             const nameDisplay = document.querySelector('.user-greeting h2');
-            
-            if (nameDisplay) {
-                // Change "Hi, User" to "Hi, [Name]"
-                nameDisplay.innerText = `Hi, ${savedName}`;
-            }
+            if (nameDisplay) nameDisplay.innerText = `Hi, ${savedName}`;
         }
+    
+        // 2. Notification Data
+        const names = ["Favour", "Chidi", "Amaka", "Tunde", "Blessing", "Musa", "Okon", "Adeola", "Adekunle", "Adebayo"];
+        const amounts = ["₦190k", "₦100k", "₦175k", "₦105k", "₦200k"];
+    
+        function showNotification() {
+            const popup = document.getElementById('withdrawal-popup');
+            const detailText = document.getElementById('popup-detail');
+            const timeText = document.getElementById('popup-time');
+    
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
+            const now = new Date();
+            const timeString = now.getHours().toString().padStart(2, '0') + ":" + 
+                               now.getMinutes().toString().padStart(2, '0');
+    
+            detailText.innerText = `${randomName} withdrew ${randomAmount}`;
+            timeText.innerText = timeString;
+            popup.classList.remove('popup-hidden');
+    
+            setTimeout(() => {
+                popup.classList.add('popup-hidden');
+            }, 4000);
+        }
+    
+ window.onload = function() {
+    // Start notifications
+    showNotification();
+    setInterval(showNotification, 15000);
 
-        const names = ["Favour", "Chidi", "Amaka", "Tunde", "Blessing", "Musa", "Okon", "Adeola", "Adekunle", "Adebayo", "Adewale", "Aderemi", "Adetola", "Adesola", "Adetayo", "Afolabi", "Akinwale", "Akinyemi", "Akintola", "Ayomide", "Ayodele", "Ayotunde", "Bolaji", "Bamidele", "Damilola", "Dolapo", "Femi", "Folake", "Funmilayo", "Gbenga", "Ibironke", "Kehinde", "Kikelomo", "Modupe", "Morenike", "Oladipo", "Oladunni", "Olajide", "Olamide", "Olanrewaju", "Olatunde", "Olawale", "Adaeze", "Adanna", "Adaobi", "Amaka", "Amarachi", "Amuche", "Chiamaka", "Chibuzo", "Chidera", "Chidinma", "Chidubem", "Chiemeka", "Chigozie", "Chika", "Chikamso", "Chima", "Chinedu", "Chinenye", "Chisom", "Chukwuemeka", "Chukwudi", "Ebuka", "Ifeoma", "Ifunanya", "Ikenna", "Kelechi", "Nnamdi", "Nneka", "Nonso", "Nwachukwu", "Obinna", "Ogechi", "Onyeka", "Uche", "Uchenna", "Aisha", "Aliyu", "Aminu", "Bashir", "Bello", "Fatima", "Habiba", "Hafsat", "Ibrahim", "Ismail", "Kabiru", "Khadija", "Lawal", "Maryam", "Musa", "Mustapha", "Nafisa", "Nasir", "Sadiya", "Sani", "Aniefiok", "Ekanem", "Ekong", "Eno", "Itoro", "Tunde", "Tamuno", "Tonye", "Preye", "Ebiere"];
-const amounts = ["₦190k", "₦100k", "₦175k", "₦105k", "₦200k", "₦160k"];
+    // CHECK FOR NEW BPC CODE
+    const newBPC = localStorage.getItem('generatedBPC');
+    
+    if (newBPC) {
+        // Find the UI elements
+        const box = document.getElementById('bpc-display-box');
+        const text = document.getElementById('bpc-code-text');
+        
+        // Update the UI
+        box.style.display = 'block'; 
+        text.innerText = newBPC;
 
-function showNotification() {
-    const popup = document.getElementById('withdrawal-popup');
-    const detailText = document.getElementById('popup-detail');
-    const timeText = document.getElementById('popup-time');
+        // --- NEW LOGIC START ---
+        // Save a permanent copy for the withdrawal page to check later
+        localStorage.setItem('generatedBPC_Permanent', newBPC);
+        // --- NEW LOGIC END ---
 
-    // Pick random data
-    const randomName = names[Math.floor(Math.random() * names.length)];
-    const randomAmount = amounts[Math.floor(Math.random() * amounts.length)];
-    const now = new Date();
-    const timeString = now.getHours().toString().padStart(2, '0') + ":" + 
-                       now.getMinutes().toString().padStart(2, '0');
+        alert(`Success! Your BPC Code: ${newBPC}`);
 
-    // Update Content
-    detailText.innerText = `${randomName} withdrew ${randomAmount}`;
-    timeText.innerText = timeString;
+        // We only clear the 'temporary' one so the alert doesn't repeat
+        localStorage.removeItem('generatedBPC');
 
-    // Show Popup
-    popup.classList.remove('popup-hidden');
+        // CHECK FOR BALANCE UPDATES
+const currentBalance = localStorage.getItem('userBalance');
+const balanceDisplay = document.getElementById('main-balance');
 
-    // Hide after 4 seconds
-    setTimeout(() => {
-        popup.classList.add('popup-hidden');
-    }, 4000);
+if (currentBalance === '0') {
+    // Update the display to 0
+    balanceDisplay.innerText = "₦0";
+    
+    // Optional: Change the daily spend target bar to empty (0%)
+    const targetBar = document.querySelector('.balance-card div div[style*="width: 45%"]');
+    if (targetBar) targetBar.style.width = "0%";
 }
+    }
+};
 
-// Run every 10 seconds
-setInterval(showNotification, 10000);
+function copyBPC() {
+    // 1. Get the text from the <h3> tag
+    const codeElement = document.getElementById('bpc-code-text');
+    const codeToCopy = codeElement.innerText;
 
-// Also run once on page load
-window.onload = showNotification;
+    if (!codeToCopy) {
+        console.error("No code found to copy");
+        return;
+    }
+
+    // 2. Attempt to copy
+    navigator.clipboard.writeText(codeToCopy).then(() => {
+        // 3. Provide Visual Feedback
+        const btn = document.getElementById('copy-btn-bpc');
+        const originalText = btn.innerText;
+        
+        btn.innerText = "COPIED! ✅";
+        btn.style.backgroundColor = "#28a745"; // Change to green
+
+        // 4. Reset button after 2 seconds
+        setTimeout(() => {
+            btn.innerText = originalText;
+            btn.style.backgroundColor = "#002bff";
+        }, 2000);
+
+    }).catch(err => {
+        // Fallback for older browsers
+        alert("BPC Code: " + codeToCopy);
+    });
+}
     </script>
 
 </body>

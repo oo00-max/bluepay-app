@@ -80,7 +80,9 @@
             </div>
         </div>
     
-        <button class="confirm-btn" onclick="window.location.href='processing.html'">I have made the payment</button>
+        <button onclick="window.location.href='confirming.html'" class="btn-submit">
+            I have made the payment
+        </button>
         <a href="buy-bpc.html" class="cancel-link">Cancel Payment</a>
     </div>
     
@@ -115,6 +117,22 @@
     }).catch(err => {
         console.error('Failed to copy: ', err);
     });
+}
+
+function confirmPayment() {
+    const btn = document.querySelector('.btn-submit');
+    btn.innerText = "Verifying Payment...";
+    btn.style.backgroundColor = "#ccc";
+    btn.disabled = true;
+
+    setTimeout(() => {
+        // SAVE the payment amount to browser memory
+        // Let's assume the user paid 5000
+        localStorage.setItem('lastPayment', '5000');
+        
+        alert("Payment Received! ₦5,000 has been added to your balance.");
+        window.location.href = "dashboard.html"; 
+    }, 5000);
 }
     </script>
 </body>

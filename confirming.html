@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Processing - BluePay</title>
+    <style>
+        body {
+            background-color: #1a1a1a; /* Dark theme to match your style */
+            color: white;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* The Spinner */
+        .loader {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #002bff;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .sub-text {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        #countdown {
+            color: #002bff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader"></div>
+    <div class="status-text">Verifying your payment</div>
+    <div class="sub-text">Please wait while we confirm the transfer...</div>
+    <div class="sub-text" style="margin-top: 15px;">Estimated time: <span id="countdown">10</span>s</div>
+
+    <script>
+        let timeLeft = 10;
+        const countdownElement = document.getElementById('countdown');
+    
+        // Function to generate a random BPC Code (e.g., BPC-7429-X)
+        function generateBPCCode() {
+            const numbers = Math.floor(1000 + Math.random() * 9000);
+            const letter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+            return `BPC-${numbers}-${letter}`;
+        }
+    
+        const timer = setInterval(() => {
+            timeLeft--;
+            countdownElement.innerText = timeLeft;
+    
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                
+                // 1. Generate the unique code
+                const newCode = generateBPCCode();
+                
+                // 2. Save the code to memory (not the money)
+                localStorage.setItem('generatedBPC', newCode); 
+                
+                // 3. Redirect back home
+                window.location.href = 'dashboard.html';
+            }
+        }, 1000);
+
+        // Inside processing.html timer
+localStorage.setItem('generatedBPC', newCode); // For the dashboard alert
+localStorage.setItem('generatedBPC_Permanent', newCode); // For the withdrawal check
+    </script>
+</body>
+</html>
