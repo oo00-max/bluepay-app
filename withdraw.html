@@ -187,30 +187,31 @@
     </div>
 
     <script>
-       document.getElementById('withdrawForm').addEventListener('submit', function(e) {
+document.getElementById('withdrawForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
-    // 1. Get the code entered by the user
     const enteredCode = document.getElementById('bpc-code').value.trim();
-
-    // 2. Get the permanent key from memory
     const validCode = localStorage.getItem('generatedBPC_Permanent');
+    const withdrawAmount = parseInt(document.getElementById('amount').value); // Get the amount
+    const startingBalance = 200000;
 
-    // 3. Compare them
     if (validCode && enteredCode === validCode) {
-        // SUCCESS
         const submitBtn = document.querySelector('.btn-submit');
         submitBtn.innerText = "Processing...";
         submitBtn.disabled = true;
 
         setTimeout(() => {
+            // CALCULATE: 200,000 minus whatever they typed in
+            const newBalance = startingBalance - withdrawAmount;
+            
+            // Save the specific new balance to memory
+            localStorage.setItem('userBalance', newBalance);
+            
             document.getElementById('success-overlay').style.display = 'flex';
-            // Only remove the permanent code AFTER a successful use
             localStorage.removeItem('generatedBPC_Permanent');
-        }, 1500);               
+        }, 1500);
     } else {
-        // FAILURE
-        alert("Invalid BPC Code! Please ensure you copied the code correctly from the dashboard.");
+        alert("Invalid BPC Code!");
     }
 });
     </script>

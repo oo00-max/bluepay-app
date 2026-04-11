@@ -209,17 +209,22 @@
         // We only clear the 'temporary' one so the alert doesn't repeat
         localStorage.removeItem('generatedBPC');
 
-        // CHECK FOR BALANCE UPDATES
-const currentBalance = localStorage.getItem('userBalance');
+// CHECK FOR BALANCE UPDATES
+const savedBalance = localStorage.getItem('userBalance');
 const balanceDisplay = document.getElementById('main-balance');
 
-if (currentBalance === '0') {
-    // Update the display to 0
-    balanceDisplay.innerText = "₦0";
+if (savedBalance !== null) {
+    // Convert the number back to a nice format (e.g., 150000 -> ₦150,000)
+    const formattedBalance = Number(savedBalance).toLocaleString();
+    balanceDisplay.innerText = `₦${formattedBalance}`;
     
-    // Optional: Change the daily spend target bar to empty (0%)
-    const targetBar = document.querySelector('.balance-card div div[style*="width: 45%"]');
-    if (targetBar) targetBar.style.width = "0%";
+    // Logic for the Daily Spend Target bar
+    const targetBar = document.querySelector('.balance-card div div div');
+    if (targetBar) {
+        // Calculate percentage of 200k remaining
+        const percentage = (Number(savedBalance) / 200000) * 100;
+        targetBar.style.width = percentage + "%";
+    }
 }
     }
 };
